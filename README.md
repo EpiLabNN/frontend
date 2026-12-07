@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EpiLab frontend
 
-## Getting Started
+Public-facing results site for EpiLab's neural epidemic-transmission estimator. It presents the frozen confirmation results, the matched SIR comparison, representative plots, and the study's limitations without requiring a Python runtime or database.
 
-First, run the development server:
+## Local development
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run the complete pre-deployment check with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run check
+```
 
-## Learn More
+## Evidence snapshot
 
-To learn more about Next.js, take a look at the following resources:
+The committed files under `public/data` and `public/results` are a deployment-safe snapshot of the confirmed experiment. They make every page deterministic and keep Vercel builds independent of the Python repositories.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When this repository is beside the full EpiLab workspace, refresh the snapshot with:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run sync:data
+```
 
-## Deploy on Vercel
+Set `EPILAB_ROOT` first if the full workspace is elsewhere. The sync script rewrites machine-specific config paths before publishing the JSON.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Vercel deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create an empty `frontend` repository in the `EpiLabNN` GitHub organization.
+2. Push this repository's `main` branch to it.
+3. Import `EpiLabNN/frontend` in Vercel and keep the detected Next.js settings.
+4. Enable GitHub integration so pull requests receive preview deployments and `main` deploys to production.
+
+No environment variables, server functions, or custom build command are required.
+
+## Stack
+
+- Next.js App Router
+- React and TypeScript
+- Tailwind CSS build pipeline with project-specific CSS
+- GitHub Actions for lint, type-check, and production-build verification
